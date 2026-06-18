@@ -1,58 +1,93 @@
 body {
-  font-family: sans-serif;
-  width: 640px;
-  margin: 0 auto;
-  background-color: lightgray;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 20px;
+  background: linear-gradient(135deg, #2cb9a1, #1882ed);
 }
 
 h1 {
   text-align: center;
+  color: #1e293b;
+  margin-bottom: 25px;
+  font-size: 2.5rem;
 }
 
 .full-img {
   position: relative;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  margin-bottom: 20px;
+  background: white;
+}
+
+.displayed-img {
+  width: 100%;
   display: block;
-  width: 640px;
-  height: 480px;
-  margin-bottom: 2px;
+  border-radius: 20px;
 }
 
 .overlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 640px;
-  height: 480px;
+  inset: 0;
+  border-radius: 20px;
 }
 
 button {
-  background: rgb(150 150 150 / 0.6);
-  border: 1px solid #999999;
   position: absolute;
+  top: 15px;
+  left: 15px;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 30px;
+  background: #2563eb;
+  color: white;
+  font-weight: 600;
   cursor: pointer;
-  top: 2px;
-  left: 2px;
+  transition: all 0.3s ease;
 }
 
-button:hover,
-button:focus {
-  color: rgb(150 150 150 / 1);
-  background-color: black;
+button:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
 }
 
 .thumb-bar {
-  display: flex;
-  gap: 2px;
-  cursor: pointer;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 12px;
 }
 
 .thumb-bar img {
-  display: block;
-  width: 100px;
-  flex: 1;
+  width: 100%;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 3px solid transparent;
 }
 
 .thumb-bar img:hover,
 .thumb-bar img:focus {
-  outline: 2px solid blue;
+  transform: scale(1.08);
+  border-color: #2563eb;
+  box-shadow: 0 6px 15px rgba(37, 99, 235, 0.3);
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 10px;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  .thumb-bar img {
+    height: 70px;
+  }
 }
